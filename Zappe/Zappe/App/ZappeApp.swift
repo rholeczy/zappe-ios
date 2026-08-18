@@ -10,19 +10,27 @@ import SwiftUI
 @main
 struct ZappeApp: App {
     @State private var isLoading = true
-    
+    @StateObject private var library = PhotoLibraryService()
+    @StateObject private var progressStore = ProgressStore()
+    @AppStorage("appTheme") private var appTheme: AppTheme = .system
+
     var body: some Scene {
         WindowGroup {
-            if isLoading {
-                LoadingView()
-                    .onAppear {
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
-                            isLoading = false
+            Group {
+                if isLoading {
+                    LoadingView()
+                        .onAppear {
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+                                isLoading = false
+                            }
                         }
-                    }
-            } else {
-                ContentView()
+                } else {
+                    ContentView()
+                        .environmentObject(library)
+                        .environmentObject(progressStore)
+                }
             }
+            .preferredColorScheme(appTheme.colorScheme)
         }
     }
 }

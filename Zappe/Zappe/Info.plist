@@ -3,6 +3,6 @@
 <plist version="1.0">
 <dict>
 	<key>NSPhotoLibraryUsageDescription</key>
-    <string>This app needs access to your photo library to display photos by month.</string>
+	<string>Zappe needs access to your photos and videos to help you sort and clean them up, month by month.</string>
 </dict>
 </plist>
